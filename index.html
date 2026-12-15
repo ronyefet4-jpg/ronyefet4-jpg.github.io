@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ronex</title>
+<meta name="claude:search" content="A personal link-in-bio page for the creator Ronex, like Linktree or solo.to. Visitors tap frosted glass tiles in a bento grid for Discord, TikTok, YouTube, Instagram, a setup-rating sign-up form, a gear list, GameLevel IL and partner stores. It opens with a glitch-style RONEX logo intro on black, uses only black, white and light blue, and has a button for collaboration offers by email.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{color-scheme:dark;--blue:#00aaff;--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--ink:#fff;--mute:rgba(255,255,255,.6);--line:rgba(255,255,255,.14);--r:24px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#000;color:var(--ink)}
+body{font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(banner.webp) center/cover}
+.shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,rgba(0,0,0,.1),rgba(0,0,0,.55) 75%)}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.05),transparent 60%)}
+
+main{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:28px 18px 40px}
+
+/* glass */
+.g,.frost{position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.28);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.10) 55%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(44px) saturate(110%) brightness(1.15);backdrop-filter:blur(44px) saturate(110%) brightness(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 30px rgba(255,255,255,.08),0 20px 50px -18px rgba(0,0,0,.9);overflow:hidden}
+.g{border-radius:var(--r)}
+.g::before,.frost::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--noise);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+.g::after{content:"";position:absolute;inset:0 0 auto;height:50%;border-radius:inherit;pointer-events:none;background:linear-gradient(rgba(255,255,255,.10),transparent)}
+a.g{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+a.g:hover{border-color:rgba(255,255,255,.55);background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.14) 55%,rgba(255,255,255,.18))}
+a.g:active{transform:scale(.98)!important}
+
+/* hero */
+.hero{border-radius:30px;text-align:center;padding:34px 16px 26px}
+.ava{position:relative;width:116px;height:116px;margin:0 auto 16px;cursor:pointer;border:0;padding:0;background:none;display:block;border-radius:50%}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 12px 34px rgba(0,0,0,.6)}
+h1{margin:0;line-height:0}
+h1 img{width:min(250px,64vw);height:auto}
+.hd{margin:10px 0 0;color:var(--blue);direction:ltr;font-weight:500;font-size:15px}
+.tag{margin:4px 0 0;color:var(--mute)}
+.soc{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.soc a{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;font-size:19px;transition:transform .25s,border-color .25s,color .25s}
+.soc a:hover{transform:translateY(-3px);color:var(--blue);border-color:rgba(255,255,255,.5)}
+
+/* bento */
+h2{font:500 15px/1.2 Rubik,sans-serif;color:var(--mute);margin:28px 4px 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.w6{grid-column:span 6}.w3{grid-column:span 3}.w2{grid-column:span 2}
+.row{display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:80px}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:21px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:background .3s,color .3s,border-color .3s}
+a:hover .ic{background:#fff;color:#000;border-color:#fff}
+.tx{flex:1;display:grid}
+.tx b{font-weight:700;font-size:17px;line-height:1.25}
+.tx span{color:var(--mute);font-size:14px}
+.ar{flex:none;font-size:14px;color:var(--mute);transition:transform .3s,color .3s}
+a:hover .ar{transform:translateX(-5px);color:var(--blue)}
+.tile{display:grid;align-content:space-between;gap:16px;padding:16px;min-height:130px}
+.tile b{font-weight:700;font-size:16px;display:block}
+.tile .h{color:var(--mute);font-size:13px;direction:ltr;display:block;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:3px}
+.dot i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+/* collab */
+.cta{margin-top:22px;width:100%;min-height:64px;border-radius:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:18px;color:#fff;transition:border-color .3s,transform .25s}
+.cta.frost{background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.14))}
+.cta:hover{border-color:rgba(255,255,255,.6);transform:translateY(-2px)}
+.cta i{color:var(--blue)}
+footer{text-align:center;color:rgba(255,255,255,.35);font-size:13px;margin-top:30px}
+footer button{background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px}
+
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s}
+.dlg.on{opacity:1;pointer-events:auto}
+.box{width:min(420px,100%);padding:30px 22px 22px;text-align:center;border-radius:28px;transform:translateY(18px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dlg.on .box{transform:none}
+.box .ic{margin:0 auto 14px}
+.box h3{margin:0 0 6px;font-size:22px}
+.box p{margin:0 0 18px;color:var(--mute)}
+.mail{direction:ltr;font-weight:500;font-size:17px;padding:14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);overflow-wrap:anywhere;user-select:all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:16px}
+.btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri{background:rgba(255,255,255,.28);font-weight:700}
+.x{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:18px;color:var(--mute)}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer;background:#000;transition:opacity .6s ease}
+.intro.gone{display:none}
+.intro.out{opacity:0;pointer-events:none}
+.intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.logo{position:relative;width:min(560px,82vw);aspect-ratio:392/72}
+.logo>*{position:absolute;inset:0;width:100%;height:100%}
+.scan{top:50%;bottom:auto;height:2px;background:#fff;box-shadow:0 0 18px var(--blue),0 0 4px #fff;transform:scaleX(0)}
+.lw,.lb,.shine{clip-path:inset(50% 0 50% 0)}
+.lb{opacity:0}
+.shine{-webkit-mask:url(logo.png) center/100% 100% no-repeat;mask:url(logo.png) center/100% 100% no-repeat;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) -150% 0/60% 100% no-repeat}
+.sub{position:absolute;bottom:calc(50% - min(120px,24vw));left:0;right:0;text-align:center;color:var(--mute);font-size:14px;direction:ltr;letter-spacing:.2em;opacity:0}
+.skip{position:absolute;bottom:24px;color:rgba(255,255,255,.3);font-size:13px}
+.intro.run .scan{animation:scan .5s cubic-bezier(.7,0,.2,1) forwards,scanout .2s .75s forwards}
+.intro.run .lw{animation:open .35s .55s cubic-bezier(.2,.8,.2,1) forwards,jit 1s .95s steps(1) forwards}
+.intro.run .lb{clip-path:none;animation:glitch 1s .95s steps(1) forwards}
+.intro.run .shine{animation:open .01s 1.9s forwards,sweep 1s 1.9s ease-in-out forwards}
+.intro.run .sub{animation:up .6s 1.6s ease forwards}
+.intro.out .logo{transform:scale(1.15);opacity:0;transition:transform .6s ease,opacity .5s ease}
+@keyframes scan{to{transform:scaleX(1)}}
+@keyframes scanout{to{opacity:0;transform:scaleX(1) scaleY(8)}}
+@keyframes open{to{clip-path:inset(0 0 0 0)}}
+@keyframes jit{
+ 0%{transform:translate(0)}10%{transform:translate(-4px,1px);clip-path:inset(0 0 58% 0)}
+ 18%{transform:translate(3px,0);clip-path:inset(40% 0 0 0)}26%{transform:translate(0);clip-path:inset(0)}
+ 40%{transform:translate(5px,-1px);clip-path:inset(20% 0 45% 0)}48%{transform:translate(0);clip-path:inset(0)}
+ 70%{transform:translate(-2px,0)}76%,100%{transform:translate(0);clip-path:inset(0)}}
+@keyframes glitch{
+ 0%{opacity:0}10%{opacity:1;transform:translate(7px,0);clip-path:inset(10% 0 55% 0)}
+ 18%{transform:translate(-8px,0);clip-path:inset(55% 0 10% 0)}26%{opacity:0}
+ 40%{opacity:1;transform:translate(-6px,1px);clip-path:inset(30% 0 30% 0)}48%{opacity:0}
+ 70%{opacity:1;transform:translate(4px,0);clip-path:inset(0 0 70% 0)}76%,100%{opacity:0}}
+@keyframes sweep{to{background-position:250% 0}}
+@keyframes up{to{opacity:1}}
+
+/* entrance */
+.in{opacity:0;transform:translateY(20px)}
+body.ready .in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*60ms + .15s)}
+body.ready a.in{transition:opacity .6s ease calc(var(--i,0)*60ms + .15s),transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+
+@media (max-width:420px){.tile{min-height:116px;padding:13px}.ic{width:42px;height:42px;font-size:18px}.tile b{font-size:15px}.bento{gap:10px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="shade"></div><div class="spot"></div>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="logo">
+    <div class="scan"></div>
+    <img class="lb" src="logo-blue.png" alt="">
+    <img class="lw" src="logo.png" alt="">
+    <div class="shine"></div>
+  </div>
+  <div class="skip">לחצו כדי לדלג</div>
+</div>
+
+<main>
+  <section class="g hero in" style="--i:0">
+    <button class="ava" id="ava" aria-label="הפעלת אנימציית הפתיחה מחדש"><img src="avatar.jpg" alt="תמונת הפרופיל של Ronex"></button>
+    <h1><img src="logo.png" alt="RONEX"></h1>
+    <p class="tag">סטאפים, גיימינג וטק</p>
+    <nav class="soc" id="soc" aria-label="רשתות חברתיות"></nav>
+  </section>
+
+  <h2 class="in" style="--i:1">קישורים</h2>
+  <div class="bento" id="links"></div>
+
+  <h2 class="in" style="--i:9">חנויות שאני עושה איתן שיתוף פעולה</h2>
+  <div class="bento" id="parts"></div>
+
+  <button class="cta frost in" id="cta" style="--i:12"><i class="fa-solid fa-handshake"></i>הצעות לשיתופי פעולה</button>
+
+  <footer class="in" style="--i:13">© Ronex · <button id="replay">לראות שוב את הפתיחה</button></footer>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="g box">
+    <button class="x" id="close" aria-label="סגירה"><i class="fa-solid fa-xmark"></i></button>
+    <div class="ic"><i class="fa-solid fa-handshake"></i></div>
+    <h3 id="dt">בואו נעבוד ביחד</h3>
+    <p>להצעות לשיתופי פעולה, שלחו לי מייל:</p>
+    <div class="mail" id="mail">ronyefet4@gmail.com</div>
+    <div class="two">
+      <button class="btn" id="copy"><i class="fa-regular fa-copy"></i><span>העתקה</span></button>
+      <a class="btn pri" href="mailto:ronyefet4@gmail.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94"><i class="fa-solid fa-envelope"></i>שליחת מייל</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ext='target="_blank" rel="noopener"';
+const S={
+ dc:{t:'Discord',u:'https://discord.gg/XZeNP4V8nD',i:'fa-brands fa-discord'},
+ tt:{t:'TikTok',h:'@ronex_2203',u:'https://www.tiktok.com/@ronex_2203',i:'fa-brands fa-tiktok'},
+ yt:{t:'YouTube',h:'@RonYefet_2203',u:'https://www.youtube.com/@RonYefet_2203',i:'fa-brands fa-youtube'},
+ ig:{t:'Instagram',h:'@ronyefet4',u:'https://www.instagram.com/ronyefet4/',i:'fa-brands fa-instagram'}
+};
+const row=(l,cls,n,extra='')=>`<a class="g row in ${cls}" style="--i:${n}" href="${l.u}" ${ext}><span class="ic"><i class="${l.i}"></i></span><span class="tx"><b>${l.t}</b><span>${l.s}</span>${extra}</span><i class="fa-solid fa-arrow-left ar"></i></a>`;
+const tile=(l,cls,n)=>`<a class="g tile in ${cls}" style="--i:${n}" href="${l.u}" ${ext}><span class="ic"><i class="${l.i}"></i></span><span><b>${l.t}</b><span class="h">${l.h}</span></span></a>`;
+
+$('soc').innerHTML=Object.values(S).map(l=>`<a class="frost" href="${l.u}" ${ext} aria-label="${l.t}"><i class="${l.i}"></i></a>`).join('');
+$('links').innerHTML=[
+ row({...S.dc,t:'הצטרפו לשרת הדיסקורד',s:'הקהילה של Ronex'},'w6 feat',2,'<span class="dot"><i></i>מצטרפים בלחיצה</span>'),
+ tile(S.tt,'w2',3),tile(S.yt,'w2',4),tile(S.ig,'w2',5),
+ row({t:'הרשמה לסרטון דירוג סטאפים',s:'שלחו את הסטאפ שלכם ואולי הוא ייכנס לסרטון',u:'https://forms.gle/cEeF8kRfi83Dbdhu6',i:'fa-solid fa-ranking-star'},'w6 feat',6),
+ tile({t:'הציוד שלי',h:'כל הציוד בסטאפ',u:'https://docs.google.com/document/d/1zD3yJsW4ztwiQ1pJKwHUlr7VQUFi7dSF1xzbUrXHQt0/edit?usp=sharing',i:'fa-solid fa-keyboard'},'w3',7),
+ tile({t:'GameLevel IL',h:'gamelevel-il.com',u:'https://gamelevel-il.com/',i:'fa-solid fa-gamepad'},'w3',8)
+].join('');
+$('parts').innerHTML=[
+ tile({t:'BENKEE PCS',h:'benkeepcs.com',u:'https://www.benkeepcs.com/',i:'fa-solid fa-computer'},'w3',10),
+ tile({t:'MOBEESS',h:'mobeess.com',u:'https://mobeess.com/',i:'fa-solid fa-store'},'w3',11)
+].join('');
+
+/* subtle light + tilt */
+const fine=matchMedia('(pointer:fine)').matches;
+document.addEventListener('pointermove',e=>{
+ document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
+ const g=fine&&e.target.closest&&e.target.closest('a.g');if(!g)return;
+ const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ g.style.transform=`perspective(700px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-3px)`;
+});
+document.addEventListener('pointerout',e=>{const g=e.target.closest&&e.target.closest('a.g');if(g&&!g.contains(e.relatedTarget))g.style.transform=''});
+
+/* intro */
+const intro=$('intro');let timer,busy=false;
+const finish=()=>{if(!busy)return;busy=false;clearTimeout(timer);intro.classList.add('out');document.body.classList.add('ready');setTimeout(()=>{intro.classList.add('gone');intro.classList.remove('run','out')},700)};
+const play=()=>{if(busy)return;busy=true;intro.classList.remove('gone','out','run');void intro.offsetWidth;intro.classList.add('run');timer=setTimeout(finish,3200)};
+intro.addEventListener('click',finish);
+$('ava').addEventListener('click',play);$('replay').addEventListener('click',play);
+play();
+
+/* collab dialog */
+const dlg=$('dlg');
+$('cta').addEventListener('click',()=>{dlg.classList.add('on');$('copy').focus()});
+const close=()=>{dlg.classList.remove('on');$('cta').focus()};
+$('close').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))close()});
+const cp=$('copy');
+cp.addEventListener('click',async()=>{const s=cp.querySelector('span');try{await navigator.clipboard.writeText('ronyefet4@gmail.com');s.textContent='הועתק!'}catch(_){const r=document.createRange();r.selectNodeContents($('mail'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);s.textContent='סמנו והעתיקו'}setTimeout(()=>s.textContent='העתקה',1800)});
+}
+</script>
+</body>
+</html>
